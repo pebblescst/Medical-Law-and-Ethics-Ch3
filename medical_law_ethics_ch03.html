@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Law &amp; Ethics — Chapter 3</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --indigo:  #3730A3; --indigo-lt:#E0E7FF; --indigo-dk:#1E1B4B;
+    --blue:    #1D4ED8; --blue-lt:  #DBEAFE; --blue-dk:  #1E3A8A;
+    --teal:    #0E7490; --teal-lt:  #CFFAFE; --teal-dk:  #083344;
+    --green:   #166534; --green-lt: #DCFCE7; --green-dk: #052E16;
+    --amber:   #B45309; --amber-lt: #FEF3C7; --amber-dk: #451A03;
+    --coral:   #C2410C; --coral-lt: #FFEDD5; --coral-dk: #431407;
+    --violet:  #6D28D9; --violet-lt:#EDE9FE; --violet-dk:#2E1065;
+    --rose:    #9D174D; --rose-lt:  #FCE7F3; --rose-dk:  #500724;
+    --slate:   #334155; --slate-lt: #F1F5F9; --slate-dk: #0F172A;
+    --red:     #991B1B; --red-lt:   #FEE2E2; --red-dk:   #450A0A;
+    --gray-50: #F9FAFB; --gray-100: #F3F4F6; --gray-200: #E5E7EB;
+    --gray-400:#9CA3AF; --gray-600: #4B5563; --gray-700: #374151; --black:#111827;
+    --font:'DM Sans',sans-serif; --mono:'DM Mono',monospace;
+    --radius:10px; --radius-sm:6px;
+  }
+  body { font-family:var(--font); background:var(--gray-50); color:var(--black); }
+  .module { max-width:860px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+  .module-header { background:var(--indigo-dk); border-radius:var(--radius); padding:1.75rem 2rem; margin-bottom:1.5rem; display:flex; gap:1.5rem; align-items:flex-start; }
+  .header-icon { width:52px; height:52px; border-radius:var(--radius-sm); background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .header-icon svg { width:28px; height:28px; stroke:#fff; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .header-text h1 { font-size:20px; font-weight:600; color:#fff; }
+  .header-text p  { font-size:13px; color:#A5B4FC; margin-top:3px; }
+  .progress-wrap { margin-top:14px; display:flex; align-items:center; gap:10px; }
+  .progress-bg   { flex:1; height:5px; background:rgba(255,255,255,0.2); border-radius:3px; overflow:hidden; }
+  .progress-fill { height:100%; background:#818CF8; border-radius:3px; transition:width 0.5s; width:0%; }
+  .progress-label { font-size:12px; color:#A5B4FC; white-space:nowrap; }
+  .nav-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1.5rem; }
+  .tab { padding:7px 16px; font-size:13px; font-family:var(--font); font-weight:500; border:1px solid var(--gray-200); border-radius:100px; background:#fff; color:var(--gray-600); cursor:pointer; transition:all 0.15s; }
+  .tab:hover  { border-color:var(--indigo); color:var(--indigo); }
+  .tab.active { background:var(--indigo); border-color:var(--indigo); color:#fff; }
+  .section { display:none; }
+  .section.active { display:block; animation:fadeIn 0.2s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+  .card { background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius); padding:1.25rem 1.5rem; margin-bottom:1rem; }
+  .card-title { font-size:14px; font-weight:600; margin-bottom:12px; }
+  .two-col   { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+  @media(max-width:620px){ .two-col,.three-col { grid-template-columns:1fr } }
+  .badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; }
+  .badge-indigo { background:var(--indigo-lt); color:var(--indigo-dk); }
+  .badge-blue   { background:var(--blue-lt);   color:var(--blue-dk); }
+  .badge-teal   { background:var(--teal-lt);   color:var(--teal-dk); }
+  .badge-green  { background:var(--green-lt);  color:var(--green-dk); }
+  .badge-amber  { background:var(--amber-lt);  color:var(--amber-dk); }
+  .badge-violet { background:var(--violet-lt); color:var(--violet-dk); }
+  .badge-red    { background:var(--red-lt);    color:var(--red-dk); }
+  .badge-slate  { background:var(--slate-lt);  color:var(--slate-dk); }
+  .badge-coral  { background:var(--coral-lt);  color:var(--coral-dk); }
+  .badge-rose   { background:var(--rose-lt);   color:var(--rose-dk); }
+  .tip { border-radius:var(--radius-sm); padding:10px 14px; font-size:13px; line-height:1.6; margin-top:10px; }
+  .tip.indigo { background:var(--indigo-lt); color:var(--indigo-dk); border-left:3px solid var(--indigo); }
+  .tip.blue   { background:var(--blue-lt);   color:var(--blue-dk);   border-left:3px solid var(--blue); }
+  .tip.teal   { background:var(--teal-lt);   color:var(--teal-dk);   border-left:3px solid var(--teal); }
+  .tip.green  { background:var(--green-lt);  color:var(--green-dk);  border-left:3px solid var(--green); }
+  .tip.amber  { background:var(--amber-lt);  color:var(--amber-dk);  border-left:3px solid var(--amber); }
+  .tip.violet { background:var(--violet-lt); color:var(--violet-dk); border-left:3px solid var(--violet); }
+  .tip.coral  { background:var(--coral-lt);  color:var(--coral-dk);  border-left:3px solid var(--coral); }
+  .tip.red    { background:var(--red-lt);    color:var(--red-dk);    border-left:3px solid var(--red); }
+  .tip.rose   { background:var(--rose-lt);   color:var(--rose-dk);   border-left:3px solid var(--rose); }
+  .tip.slate  { background:var(--slate-lt);  color:var(--slate-dk);  border-left:3px solid var(--slate); }
+  .vs-item { border:1px solid var(--gray-200); border-radius:var(--radius-sm); padding:10px 12px; }
+  .vs-head { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px; }
+  .vs-body { font-size:13px; color:var(--gray-600); line-height:1.5; }
+  /* Credential comparison table */
+  .cred-head { display:flex; background:var(--indigo-dk); border-radius:var(--radius-sm) var(--radius-sm) 0 0; }
+  .cred-head div { color:#fff; font-size:12px; font-weight:700; padding:10px 12px; flex:1; border-right:1px solid rgba(255,255,255,0.15); }
+  .cred-head div:last-child { border-right:none; }
+  .cred-row { display:flex; border-bottom:1px solid var(--gray-100); }
+  .cred-row:last-child { border-bottom:none; }
+  .cred-cat  { font-size:12px; font-weight:700; flex:1; padding:9px 12px; border-right:1px solid var(--gray-100); }
+  .cred-cell { font-size:12px; color:var(--gray-600); padding:9px 12px; flex:1; border-right:1px solid var(--gray-100); line-height:1.4; }
+  .cred-cell:last-child { border-right:none; }
+  /* Revocation reasons grid */
+  .rev-chip { display:flex; align-items:center; gap:8px; padding:7px 10px; background:var(--red-lt); border:1px solid #FECACA; border-radius:var(--radius-sm); font-size:12.5px; color:var(--red-dk); }
+  .rev-icon { font-size:15px; flex-shrink:0; }
+  /* Practice act mandates */
+  .mandate-row { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--gray-200); }
+  .mandate-row:last-child { border-bottom:none; }
+  .mandate-num { width:26px; height:26px; border-radius:50%; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:var(--indigo-lt); color:var(--indigo-dk); }
+  .mandate-title { font-size:13px; font-weight:600; color:var(--black); margin-bottom:2px; }
+  .mandate-body  { font-size:12px; color:var(--gray-600); line-height:1.4; }
+  /* MCO type cards */
+  .mco-card { border-radius:var(--radius-sm); padding:13px 15px; border:1px solid var(--gray-200); background:#fff; }
+  .mco-abbr  { font-family:var(--mono); font-size:13px; font-weight:700; margin-bottom:4px; }
+  .mco-name  { font-size:13px; font-weight:600; color:var(--black); margin-bottom:6px; }
+  .mco-body  { font-size:12px; color:var(--gray-600); line-height:1.5; }
+  /* MCO terms */
+  .term-row { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--gray-200); }
+  .term-row:last-child { border-bottom:none; }
+  .term-label { font-family:var(--mono); font-size:13px; font-weight:600; color:var(--indigo-dk); min-width:160px; flex-shrink:0; padding-top:1px; }
+  .term-def   { font-size:13px; color:var(--gray-600); line-height:1.5; }
+  /* Business type cards */
+  .biz-card { border-radius:var(--radius-sm); padding:12px 14px; }
+  .biz-icon  { font-size:26px; margin-bottom:6px; }
+  .biz-title { font-size:13.5px; font-weight:700; margin-bottom:4px; }
+  .biz-body  { font-size:12px; opacity:0.85; line-height:1.5; }
+  /* Flashcards */
+  .fc-nav { display:flex; align-items:center; gap:12px; margin-bottom:1rem; }
+  .fc-counter { font-size:13px; color:var(--gray-400); flex:1; text-align:center; }
+  .fc-btn { width:36px; height:36px; border:1px solid var(--gray-200); border-radius:50%; background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--gray-600); font-size:16px; transition:all 0.15s; }
+  .fc-btn:hover { border-color:var(--indigo); color:var(--indigo); }
+  .flip-wrap { perspective:1000px; height:170px; cursor:pointer; user-select:none; }
+  .flip-inner { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform 0.5s cubic-bezier(.4,0,.2,1); }
+  .flip-inner.flipped { transform:rotateY(180deg); }
+  .flip-front,.flip-back { position:absolute; inset:0; backface-visibility:hidden; border-radius:var(--radius); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1.5rem; text-align:center; border:1px solid var(--gray-200); }
+  .flip-front { background:#fff; }
+  .flip-back  { background:var(--indigo-lt); border-color:#A5B4FC; transform:rotateY(180deg); }
+  .flip-term { font-size:20px; font-weight:600; color:var(--black); line-height:1.3; }
+  .flip-hint { font-size:11px; color:var(--gray-400); margin-top:6px; text-transform:uppercase; letter-spacing:0.06em; }
+  .flip-def  { font-size:14px; font-weight:600; color:var(--indigo-dk); line-height:1.4; }
+  .flip-ex   { font-size:12px; color:var(--indigo); margin-top:6px; line-height:1.4; }
+  .fc-shuffle { padding:6px 14px; font-size:12px; font-family:var(--font); border:1px solid var(--gray-200); border-radius:100px; background:#fff; color:var(--gray-600); cursor:pointer; margin-left:auto; display:block; margin-bottom:10px; }
+  .fc-shuffle:hover { border-color:var(--indigo); color:var(--indigo); }
+  .quiz-progress { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:1.25rem; }
+  .q-dot { width:10px; height:10px; border-radius:50%; background:var(--gray-200); }
+  .q-dot.pass { background:var(--indigo); }
+  .q-dot.fail { background:#E24B4A; }
+  .quiz-q-text { font-size:16px; font-weight:600; margin-bottom:1rem; line-height:1.5; }
+  .quiz-opts { display:flex; flex-direction:column; gap:8px; margin-bottom:1rem; }
+  .q-opt { padding:11px 16px; border:1px solid var(--gray-200); border-radius:var(--radius-sm); background:#fff; font-size:14px; font-family:var(--font); cursor:pointer; text-align:left; transition:all 0.15s; }
+  .q-opt:hover:not(:disabled) { border-color:var(--indigo); background:var(--indigo-lt); }
+  .q-opt.correct { background:var(--green-lt); border-color:var(--green); color:var(--green-dk); font-weight:500; }
+  .q-opt.wrong   { background:#FCEBEB; border-color:#E24B4A; color:#501313; }
+  .q-fb { font-size:13px; padding:9px 14px; border-radius:var(--radius-sm); margin-bottom:1rem; }
+  .q-fb.correct { background:var(--green-lt); color:var(--green-dk); }
+  .q-fb.wrong   { background:#FCEBEB; color:#501313; }
+  .quiz-next { padding:9px 20px; font-size:13px; font-family:var(--font); font-weight:500; border:1px solid var(--gray-200); border-radius:100px; background:#fff; cursor:pointer; }
+  .score-wrap { text-align:center; padding:2rem 0 1rem; }
+  .score-big { font-size:52px; font-weight:700; line-height:1; }
+  .score-big.great { color:var(--indigo); }
+  .score-big.ok    { color:var(--amber); }
+  .score-big.retry { color:#E24B4A; }
+  .score-msg { font-size:15px; color:var(--gray-600); margin-top:8px; margin-bottom:1.5rem; }
+  .retry-btn { padding:10px 24px; font-size:14px; font-family:var(--font); font-weight:500; border:1px solid var(--indigo); border-radius:100px; background:var(--indigo-lt); color:var(--indigo-dk); cursor:pointer; transition:all 0.15s; }
+  .retry-btn:hover { background:var(--indigo); color:#fff; }
+</style>
+</head>
+<body>
+<div class="module">
+
+  <div class="module-header">
+    <div class="header-icon">
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+    </div>
+    <div style="flex:1">
+      <div class="header-text">
+        <h1>Law &amp; Ethics for Health Professions — Chapter 3</h1>
+        <p>Working in Health Care &nbsp;·&nbsp; Judson, Harrison &amp; Albright, 10th Ed. &nbsp;·&nbsp; 6 sections &nbsp;·&nbsp; 20 flashcards &nbsp;·&nbsp; 10-question quiz</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bg"><div class="progress-fill" id="prog-fill"></div></div>
+        <div class="progress-label" id="prog-label">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row" role="tablist">
+    <button class="tab active" onclick="showSec('overview',this)">Overview</button>
+    <button class="tab" onclick="showSec('credentials',this)">Credentials</button>
+    <button class="tab" onclick="showSec('accreditation',this)">Accreditation</button>
+    <button class="tab" onclick="showSec('practice-acts',this)">Practice acts</button>
+    <button class="tab" onclick="showSec('business',this)">Business of healthcare</button>
+    <button class="tab" onclick="showSec('mco',this)">Managed care</button>
+    <button class="tab" onclick="showSec('flashcards',this)">Flashcards</button>
+    <button class="tab" onclick="showSec('quiz',this)">Quiz</button>
+  </div>
+
+  <!-- ════════ OVERVIEW ════════ -->
+  <div class="section active" id="sec-overview">
+    <div class="card">
+      <div class="card-title" style="color:var(--indigo)">Chapter 3 — Learning Outcomes</div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+        <div class="vs-item"><div class="vs-head" style="color:var(--indigo)">3.1 — Individual credentials &amp; scope of practice</div><div class="vs-body">Define licensure, certification, registration, and scope of practice as they apply to requirements for individuals working in healthcare</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--blue)">3.2 — Accreditation</div><div class="vs-body">Define accreditation as it applies to healthcare facilities, managed care organizations (MCOs), and educational programs</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--teal)">3.3 — Practice acts &amp; professional boards</div><div class="vs-body">Summarize the purpose and scope of authority for practice acts and professional state boards in healthcare</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--amber)">3.4 — Business aspects of healthcare</div><div class="vs-body">Identify the four major business types and the third-party payer system that finances most healthcare costs</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--violet)">3.5 — Types of MCOs</div><div class="vs-body">Distinguish between the different types of managed care organizations: HMOs, IPAs, PPOs, PHOs, EPOs, PCMHs, ACOs, and consumer-directed plans</div></div>
+      </div>
+      <div class="tip indigo"><strong>Chapter focus:</strong> Chapter 3 provides the structural and regulatory framework for healthcare practice. Understanding how practitioners become credentialed, how facilities are approved, how practice is governed by law, and how healthcare is financed is foundational for every healthcare professional.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--slate)">At a Glance — The Four Individual Credentials Compared</div>
+      <div style="border:1px solid var(--gray-200);border-radius:var(--radius-sm);overflow:hidden">
+        <div class="cred-head">
+          <div>Credential</div>
+          <div>Voluntary or Mandatory?</div>
+          <div>Granted by</div>
+          <div>Mechanism</div>
+          <div>Example</div>
+        </div>
+        <div class="cred-row">
+          <div class="cred-cat" style="color:var(--red-dk)">Licensure</div>
+          <div class="cred-cell"><strong>Mandatory</strong> — required by law</div>
+          <div class="cred-cell">State government (statute)</div>
+          <div class="cred-cell">Education + national or state exam + state application; renewed periodically</div>
+          <div class="cred-cell">MD, RN, LPN, PA, NP — all require state license to practice</div>
+        </div>
+        <div class="cred-row">
+          <div class="cred-cat" style="color:var(--blue-dk)">Certification</div>
+          <div class="cred-cell"><strong>Voluntary</strong> — demonstrates additional competency</div>
+          <div class="cred-cell">Professional organization or certifying body</div>
+          <div class="cred-cell">Accredited program graduation + national exam + ongoing CE</div>
+          <div class="cred-cell">CMA/AAMA (Medical Assistant), CPC (Medical Coder)</div>
+        </div>
+        <div class="cred-row">
+          <div class="cred-cat" style="color:var(--teal-dk)">Registration</div>
+          <div class="cred-cell"><strong>Voluntary</strong> (historically); now similar to certification</div>
+          <div class="cred-cell">Professional organization</div>
+          <div class="cred-cell">Historically: fee + meeting criteria. Today: accredited program + national exam</div>
+          <div class="cred-cell">RHIT — Registered Health Information Technician (AHIMA)</div>
+        </div>
+        <div class="cred-row">
+          <div class="cred-cat" style="color:var(--violet-dk)">Scope of practice</div>
+          <div class="cred-cell"><strong>Defined by law</strong> — not optional</div>
+          <div class="cred-cell">State legislature &amp; licensing board</div>
+          <div class="cred-cell">State laws, regulations, educational requirements, and licensing bodies define permitted duties</div>
+          <div class="cred-cell">What a CMA may or may not do varies by state</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ CREDENTIALS ════════ -->
+  <div class="section" id="sec-credentials">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title" style="color:var(--red)">Licensure</div>
+        <div class="tip red" style="margin-bottom:12px"><strong>Definition:</strong> A <strong>mandatory</strong> credentialing process established by law — usually at the state level — that grants the right to practice certain skills and endeavors. Without a valid license, practice is illegal.</div>
+        <div style="font-size:13px;color:var(--gray-600);line-height:1.9;margin-bottom:12px">
+          <strong style="color:var(--black)">Required in every state for:</strong> Physicians (MD/DO), nurses (RN, LPN/LVN), nurse practitioners, physician assistants, dentists, pharmacists, physical therapists, and many other healthcare practitioners.<br><br>
+          <strong style="color:var(--black)">Licenses can be:</strong><br>
+          ✦ <strong>Revoked</strong> — permanently canceled; the practitioner can no longer practice<br>
+          ✦ <strong>Suspended</strong> — temporarily recalled; the practitioner cannot practice during the suspension period but may be reinstated
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Grounds for license revocation or suspension (10 categories):</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+          <div class="rev-chip"><div class="rev-icon">🚫</div>Sexual misconduct</div>
+          <div class="rev-chip"><div class="rev-icon">💊</div>Substance abuse</div>
+          <div class="rev-chip"><div class="rev-icon">⚠️</div>Professional discipline</div>
+          <div class="rev-chip"><div class="rev-icon">💰</div>Fraud</div>
+          <div class="rev-chip"><div class="rev-icon">😤</div>Patient abuse</div>
+          <div class="rev-chip"><div class="rev-icon">💉</div>Medication violations</div>
+          <div class="rev-chip"><div class="rev-icon">📋</div>Unethical behavior</div>
+          <div class="rev-chip"><div class="rev-icon">📝</div>Poor documentation</div>
+          <div class="rev-chip"><div class="rev-icon">🔓</div>Unlicensed practice</div>
+          <div class="rev-chip"><div class="rev-icon">🛑</div>Boundary violations</div>
+        </div>
+        <div class="tip red"><strong>Career impact:</strong> License revocation can permanently end a healthcare career. These ten categories are not hypothetical — each represents documented patterns of real disciplinary cases before state licensing boards. Healthcare students must understand these risks from day one of training.</div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--blue)">Obtaining a License in Another State</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+          <div class="vs-item" style="border-color:var(--blue)">
+            <div class="vs-head" style="color:var(--blue)">Reciprocity</div>
+            <div class="vs-body">The process by which a professional license obtained in one state <strong>may be accepted as valid in other states by prior agreement</strong> — without requiring re-examination. States must have established a reciprocity agreement beforehand. The practitioner's original license and qualifications are recognized as meeting the new state's standards.<br><br>Example: An RN licensed in Florida may practice in certain states without re-testing if those states have a reciprocity agreement with Florida.</div>
+          </div>
+          <div class="vs-item" style="border-color:var(--teal)">
+            <div class="vs-head" style="color:var(--teal)">Endorsement</div>
+            <div class="vs-body">A process by which a license may be awarded based on <strong>individual credentials judged to meet the licensing requirements in the new state of residence</strong>. Unlike reciprocity (automatic state-to-state agreement), endorsement involves the new state reviewing the applicant's specific credentials on a case-by-case basis and determining they meet state standards.<br><br>Example: A physician licensed in California relocating to Texas applies for endorsement — Texas reviews the physician's medical school, residency, exam scores, and disciplinary history before granting a Texas license.</div>
+          </div>
+        </div>
+        <div class="card" style="border-color:var(--violet);margin-top:0">
+          <div class="card-title" style="color:var(--violet)">Certification</div>
+          <div style="font-size:13px;color:var(--gray-600);line-height:1.9;margin-bottom:10px">
+            <strong style="color:var(--black)">Definition:</strong> A <strong>voluntary</strong> credentialing process whereby applicants who meet specific requirements may receive a certificate demonstrating advanced competence.<br><br>
+            <strong style="color:var(--black)">Typical requirements:</strong> Specific education from an accredited program + successful completion of a national examination + ongoing continuing education for renewal.<br><br>
+            <strong style="color:var(--black)">Key example:</strong> <strong>CMA/AAMA</strong> (Certified Medical Assistant, credentialed by the American Association of Medical Assistants) — requires: (1) graduation from a CAAHEP- or ABHES-accredited medical assisting program; (2) passing the national CMA examination; (3) recertification every 5 years through CE or re-examination.
+          </div>
+          <div class="card-title" style="color:var(--teal)">Registration</div>
+          <div style="font-size:13px;color:var(--gray-600);line-height:1.9">
+            <strong style="color:var(--black)">Historical definition:</strong> Name listed on a register as having paid a fee and/or met certain educational criteria.<br><br>
+            <strong style="color:var(--black)">Today:</strong> Registration has evolved to be functionally equivalent to certification — requiring accredited program graduation and a national examination.<br><br>
+            <strong style="color:var(--black)">Key example:</strong> <strong>RHIT</strong> (Registered Health Information Technician, credentialed by AHIMA — American Health Information Management Association) — requires accredited HIT program graduation + passing the RHIT national examination.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--violet)">Scope of Practice</div>
+      <div class="tip violet" style="margin-bottom:12px"><strong>Definition:</strong> The duties and procedures that a person <strong>may and may not perform</strong> under the auspices of a specific healthcare practitioner's license. Scope of practice defines the legal boundaries of what a credentialed practitioner is authorized to do.</div>
+      <div class="two-col">
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Four factors that define scope of practice:</div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div class="vs-item"><div class="vs-head" style="color:var(--violet)">State laws and statutes</div><div class="vs-body">Each state's practice act legally defines what each licensed profession may do; scope varies significantly between states for the same credential</div></div>
+            <div class="vs-item"><div class="vs-head" style="color:var(--blue)">Regulations</div><div class="vs-body">Administrative rules issued by state licensing boards that add detail and specificity to the statutory scope; can be updated without legislative action</div></div>
+            <div class="vs-item"><div class="vs-head" style="color:var(--teal)">Educational requirements</div><div class="vs-body">What the practitioner was trained to do; educational preparation determines baseline competency and thus authorized scope</div></div>
+            <div class="vs-item"><div class="vs-head" style="color:var(--amber)">Licensing bodies</div><div class="vs-body">State professional boards that interpret and enforce scope; may issue advisory opinions, investigate complaints, and impose discipline for scope violations</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="tip violet">
+            <strong>Why scope of practice matters legally:</strong> Practicing outside your scope constitutes unlicensed practice — which is both illegal and grounds for license revocation. It also exposes the practitioner to personal liability for any harm that results.<br><br>
+            <strong>Scope varies by state:</strong> A medical assistant in one state may be authorized to administer medications; in another state, the same procedure would be illegal. Always know your state's specific scope before performing any clinical task.<br><br>
+            <strong>Supervising practitioners are also at risk:</strong> A physician or nurse practitioner who delegates tasks to a subordinate that exceed the subordinate's scope can face discipline alongside the subordinate.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ ACCREDITATION ════════ -->
+  <div class="section" id="sec-accreditation">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title" style="color:var(--green)">Accreditation — Defined</div>
+        <div class="tip green" style="margin-bottom:12px"><strong>Definition:</strong> Official authorization or approval granted to an organization for <strong>conforming to specific standards</strong>. Accreditation is usually <strong>voluntary</strong> — but practically required for participation in Medicare/Medicaid, insurance reimbursement, and public trust.</div>
+        <div style="font-size:13px;color:var(--gray-600);line-height:1.9;margin-bottom:12px">
+          Two broad categories of healthcare entities are accredited:<br><br>
+          <strong style="color:var(--black)">1. Healthcare organizations:</strong> Hospitals, patient care facilities, long-term care facilities, clinical laboratories, ambulatory care centers, managed care organizations, and health plans. Accreditation demonstrates that the organization meets nationally recognized quality and safety standards.<br><br>
+          <strong style="color:var(--black)">2. Educational organizations:</strong> Schools and individual healthcare education programs. Accreditation ensures the educational program prepares students to the level required for professional practice and licensure/certification eligibility.
+        </div>
+        <div class="tip indigo"><strong>Legal and practical significance:</strong> Many state licensing boards require that applicants have graduated from an accredited program to be eligible for licensure or certification. Hospitals must be accredited to receive Medicare and Medicaid reimbursement. Loss of accreditation can be catastrophic for a healthcare facility or school.</div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--teal)">The Joint Commission (TJC)</div>
+        <div class="tip teal" style="margin-bottom:12px">The Joint Commission (TJC) is the nation's <strong>major accreditation agency for healthcare organizations</strong>. Formerly known as JCAHO (Joint Commission on Accreditation of Healthcare Organizations). Accreditation is voluntary but critically important for Medicare/Medicaid eligibility.</div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Types of organizations accredited by TJC:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+          <span class="badge badge-teal" style="font-size:12px;padding:4px 12px">Hospitals (variety of types)</span>
+          <span class="badge badge-blue" style="font-size:12px;padding:4px 12px">Long-term care / nursing homes</span>
+          <span class="badge badge-green" style="font-size:12px;padding:4px 12px">Assisted living facilities</span>
+          <span class="badge badge-violet" style="font-size:12px;padding:4px 12px">Clinical laboratories</span>
+          <span class="badge badge-amber" style="font-size:12px;padding:4px 12px">Outpatient surgery centers</span>
+          <span class="badge badge-indigo" style="font-size:12px;padding:4px 12px">Rehabilitation centers</span>
+          <span class="badge badge-coral" style="font-size:12px;padding:4px 12px">Group medical practices</span>
+          <span class="badge badge-slate" style="font-size:12px;padding:4px 12px">Home care agencies</span>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Educational program accreditation — what is evaluated:</div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div class="vs-item"><div class="vs-head" style="color:var(--green)">Effectiveness of the educational program</div><div class="vs-body">Does the program achieve its stated educational outcomes? Are graduates prepared for professional practice at the expected level?</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--teal)">Broad and specific professional standards</div><div class="vs-body">Does the curriculum meet the requirements set by the relevant professional organization and accrediting body for that discipline?</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--blue)">Laboratory and internship experiences</div><div class="vs-body">Does the program provide appropriate clinical and laboratory training? Are externship/practicum sites adequate in number, type, and supervision quality?</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--violet)">Licensure and certification exam pass rates</div><div class="vs-body">Are students successfully passing the required national exams? Pass rates are a key metric of program quality and a frequent condition of maintaining accreditation status.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ PRACTICE ACTS ════════ -->
+  <div class="section" id="sec-practice-acts">
+    <div class="card">
+      <div class="card-title" style="color:var(--amber)">Practice Acts &amp; Professional State Boards</div>
+      <div class="tip amber" style="margin-bottom:14px">In <strong>all 50 states</strong>, practice acts have been established by statute to govern the practice of healthcare practitioners. Professional boards exist to <strong>protect the health, safety, and welfare of healthcare consumers</strong> — not to protect practitioners.</div>
+      <div class="two-col">
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:10px">Five Primary Mandates of Practice Acts:</div>
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div class="mandate-row">
+              <div class="mandate-num">1</div>
+              <div>
+                <div class="mandate-title">Define the practice of each health profession in each state</div>
+                <div class="mandate-body">Each state's practice act provides the legal definition of what it means to "practice" that profession within the state. This definition determines what activities require a license and what constitutes unlicensed practice. Definitions vary between states for the same profession.</div>
+              </div>
+            </div>
+            <div class="mandate-row">
+              <div class="mandate-num">2</div>
+              <div>
+                <div class="mandate-title">Explain requirements and methods for licensure</div>
+                <div class="mandate-body">Specifies educational prerequisites (degree type, accreditation requirements), examination requirements (which exam, passing score), application procedures, fees, background check requirements, and any additional requirements (CPR certification, specific clinical hours, etc.).</div>
+              </div>
+            </div>
+            <div class="mandate-row">
+              <div class="mandate-num">3</div>
+              <div>
+                <div class="mandate-title">Establish licensing boards</div>
+                <div class="mandate-body">Creates the state licensing board with the legal authority to administer the credentialing process, investigate complaints, conduct hearings, impose discipline, and enforce the practice act. Boards are typically composed of licensed professionals in that field plus public members.</div>
+              </div>
+            </div>
+            <div class="mandate-row">
+              <div class="mandate-num">4</div>
+              <div>
+                <div class="mandate-title">Establish grounds for suspension or revocation of license</div>
+                <div class="mandate-body">Enumerates the specific behaviors and violations that can result in disciplinary action. These include the ten categories covered under licensure (sexual misconduct, substance abuse, fraud, patient abuse, etc.). Provides due process protections — the licensee has the right to notice, hearing, and appeal before final discipline is imposed.</div>
+              </div>
+            </div>
+            <div class="mandate-row" style="border-bottom:none">
+              <div class="mandate-num">5</div>
+              <div>
+                <div class="mandate-title">Give conditions for license renewal</div>
+                <div class="mandate-body">Specifies renewal period (typically 1–3 years), continuing education requirements (number of CE hours, approved topic areas), renewal fees, and any attestation requirements (no criminal convictions, no disciplinary actions in other states). Failure to renew results in license lapse — which can also constitute unlicensed practice if the practitioner continues to work.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Role of state licensing boards:</div>
+          <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:12px">
+            <div class="vs-item"><div class="vs-head" style="color:var(--amber)">Administer the practice act</div><div class="vs-body">Issue licenses, process renewals, maintain the official registry of licensed practitioners in the state; the authoritative source for verifying licensure status</div></div>
+            <div class="vs-item"><div class="vs-head" style="color:var(--coral)">Investigate complaints</div><div class="vs-body">Receive and investigate complaints against licensed practitioners from patients, employers, colleagues, or the public; may conduct audits and inspections</div></div>
+            <div class="vs-item"><div class="vs-head" style="color:var(--red)">Conduct disciplinary hearings</div><div class="vs-body">Hold quasi-judicial hearings when charges are brought against a practitioner; findings result in dismissal of charges, probation, suspension, or revocation</div></div>
+            <div class="vs-item"><div class="vs-head" style="color:var(--violet)">Issue advisory opinions</div><div class="vs-body">Clarify ambiguous scope of practice questions; guide practitioners on whether specific procedures are within their authorized scope without requiring formal disciplinary action</div></div>
+          </div>
+          <div class="tip amber"><strong>Primary purpose:</strong> The public. State licensing boards exist to protect healthcare consumers — not to serve the interests of practitioners. Understanding this orientation helps explain why boards take disciplinary action seriously: their legal mandate is public protection.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ BUSINESS ════════ -->
+  <div class="section" id="sec-business">
+    <div class="card">
+      <div class="card-title" style="color:var(--slate)">The Business of Healthcare</div>
+      <div class="tip slate" style="margin-bottom:14px">Healthcare is <strong>one of the few major industries where most costs are paid by third-party payers</strong> — meaning someone other than the direct consumer (patient) pays the bill. Third-party payers include insurance companies, Medicare, Medicaid, and employers. This structure fundamentally shapes how healthcare is delivered, priced, and regulated.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+        <div class="biz-card" style="background:var(--blue-lt);color:var(--blue-dk)">
+          <div class="biz-icon">📈</div>
+          <div class="biz-title">For-Profit Healthcare Organizations</div>
+          <div class="biz-body">Owned by investors or shareholders; operate to generate profit for owners. Surpluses (profits) are distributed to owners/shareholders. Examples: many hospital chains, urgent care centers, imaging centers, specialty surgical centers, and large pharmacy chains. Must balance financial returns with quality of care obligations.</div>
+        </div>
+        <div class="biz-card" style="background:var(--green-lt);color:var(--green-dk)">
+          <div class="biz-icon">🏥</div>
+          <div class="biz-title">Not-for-Profit Healthcare Organizations</div>
+          <div class="biz-body">Organized to provide services rather than generate profit; surpluses are reinvested into the organization and its mission rather than distributed to owners. Must serve the public interest to maintain tax-exempt status. Examples: many community hospitals, Federally Qualified Health Centers (FQHCs), academic medical centers, and nonprofit health systems.</div>
+        </div>
+        <div class="biz-card" style="background:var(--teal-lt);color:var(--teal-dk)">
+          <div class="biz-icon">🏛️</div>
+          <div class="biz-title">Governmental Healthcare Providers</div>
+          <div class="biz-body">Owned and operated by federal, state, or local government; funded through tax revenues and government appropriations. Serve specific populations or geographic areas. Examples: VA (Veterans Affairs) hospitals, public health departments, Indian Health Service, county and city hospitals, state psychiatric facilities, military medical facilities (TRICARE network).</div>
+        </div>
+        <div class="biz-card" style="background:var(--violet-lt);color:var(--violet-dk)">
+          <div class="biz-icon">🔬</div>
+          <div class="biz-title">Companies that Make Healthcare Products</div>
+          <div class="biz-body">Manufacturers and distributors of pharmaceuticals, medical devices, diagnostic equipment, supplies, and technology. These companies are subject to FDA oversight and product liability law (covered in Chapter 1). Examples: pharmaceutical manufacturers, medical device companies, laboratory supply companies, health IT vendors, and insurance technology companies.</div>
+        </div>
+      </div>
+      <div class="tip indigo"><strong>Third-party payer system — key implication:</strong> Because most patients do not pay the full cost of their care directly, there is less market pressure on price transparency and cost control than in other industries. This is one reason why healthcare costs have risen dramatically over decades. The ACA and value-based care models attempt to realign incentives toward quality and efficiency rather than volume.</div>
+    </div>
+  </div>
+
+  <!-- ════════ MANAGED CARE ════════ -->
+  <div class="section" id="sec-mco">
+    <div class="card">
+      <div class="card-title" style="color:var(--violet)">What Is a Managed Care Organization (MCO)?</div>
+      <div class="tip violet" style="margin-bottom:12px"><strong>Definition:</strong> A system in which corporations <strong>link the financing, administration, and delivery of healthcare services</strong> that are combined to provide medical services to subscribers for a specific fee. MCOs coordinate care, control costs, and manage quality through various financial and contractual mechanisms.</div>
+      <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Three payment mechanisms used by MCOs:</div>
+      <div class="three-col" style="margin-bottom:14px">
+        <div class="vs-item"><div class="vs-head" style="color:var(--violet)">Contracted fee schedules</div><div class="vs-body">The MCO negotiates specific discounted rates for services with network providers. Providers agree to accept these rates in exchange for access to the plan's patient population. Reduces cost by pre-negotiating lower-than-market rates.</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--blue)">Percentage of fees</div><div class="vs-body">The MCO pays the provider a set percentage of the billed charge rather than the full fee. Still fee-for-service but with a built-in discount.</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--teal)">Capitation</div><div class="vs-body">The provider receives a fixed amount per enrolled patient per month — regardless of how much or how little care that patient actually uses. Transfers financial risk to the provider; incentivizes preventive care and efficiency.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--blue)">Important Managed Care Terminology</div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div class="term-row">
+          <div class="term-label">Coinsurance</div>
+          <div class="term-def">The percentage of covered healthcare costs the enrollee pays after the deductible has been met. Example: an 80/20 plan means the insurance pays 80% and the patient pays 20% of covered costs. Coinsurance applies until the out-of-pocket maximum is reached.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Copayment</div>
+          <div class="term-def">A fixed dollar amount the enrollee pays at the time of service for a specific type of care, regardless of the total cost of the visit. Example: $30 copay for a primary care visit, $50 for a specialist visit. Separate from and in addition to deductible and coinsurance.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Deductible</div>
+          <div class="term-def">The amount the enrollee must pay out-of-pocket for covered services before the insurance plan begins to pay. Example: $2,000 individual deductible means the patient pays the first $2,000 of covered healthcare costs each plan year. Higher deductibles generally = lower premiums.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Formularies</div>
+          <div class="term-def">A list of prescription drugs covered by the insurance plan, organized into tiers that determine the patient's cost-sharing. Drugs on the formulary are covered; non-formulary drugs may require prior authorization or may not be covered at all. Tiered formularies charge lower copays for generic and preferred brand drugs.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-label">Utilization review</div>
+          <div class="term-def">A process used by MCOs to evaluate the appropriateness, necessity, and quality of healthcare services before, during, or after care is provided. Types: prospective (pre-authorization required before non-emergency care), concurrent (ongoing review during hospitalization), and retrospective (review after care has been provided). Mechanism by which MCOs control costs and ensure appropriate care.</div>
+        </div>
+        <div class="term-row" style="border-bottom:none">
+          <div class="term-label">Plan-approved costs</div>
+          <div class="term-def">The maximum amount the insurance plan considers appropriate (allowable) for a given service. Also called "allowed amount" or "negotiated rate." The plan only pays based on this amount — if the provider charges more, the patient may be responsible for the difference (balance billing) unless the provider is in-network.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--teal)">Types of Managed Care Organizations</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <div class="mco-card">
+          <div class="mco-abbr" style="color:var(--indigo)">HMO — Health Maintenance Organization</div>
+          <div class="mco-body">The most restrictive MCO model. Members must use network providers and typically select a primary care physician (PCP) who acts as a gatekeeper — must refer patients to specialists within the network. Lower premiums and copays but very limited provider choice. Out-of-network care generally not covered except in emergencies. Emphasizes preventive care.</div>
+        </div>
+        <div class="mco-card">
+          <div class="mco-abbr" style="color:var(--blue)">IPA — Independent Practice Association</div>
+          <div class="mco-body">A variation of the HMO model in which independent physicians in private practice form an association to contract collectively with HMOs. Physicians maintain separate offices and practices but agree to see HMO patients at negotiated rates. Offers physicians more autonomy than a traditional staff-model HMO while still allowing HMO-style cost management.</div>
+        </div>
+        <div class="mco-card">
+          <div class="mco-abbr" style="color:var(--teal)">PPO — Preferred Provider Organization</div>
+          <div class="mco-body">The most common and flexible MCO model. Members can see any provider but pay less when using in-network "preferred" providers. No PCP gatekeeper required — members can self-refer to specialists. Higher premiums than HMOs but significantly more flexibility. Out-of-network care is covered at a lower benefit level, resulting in higher patient cost-sharing.</div>
+        </div>
+        <div class="mco-card">
+          <div class="mco-abbr" style="color:var(--green)">PHO — Physician-Hospital Organization</div>
+          <div class="mco-body">A joint organization formed by hospitals and their medical staffs (physicians) to contract jointly with MCOs and employers. Allows physicians and hospitals to present a unified negotiating front. Aims to coordinate care between inpatient and outpatient settings and to share risk and revenue from managed care contracts.</div>
+        </div>
+        <div class="mco-card">
+          <div class="mco-abbr" style="color:var(--amber)">EPO — Exclusive Provider Organization</div>
+          <div class="mco-body">Similar to an HMO in that members must use the exclusive network — out-of-network care is NOT covered except in emergencies. Similar to a PPO in that members generally do NOT need a PCP referral to see a specialist. Combines HMO cost control with PPO-style access within the network. Less common than HMO or PPO.</div>
+        </div>
+        <div class="mco-card">
+          <div class="mco-abbr" style="color:var(--slate)">Variety of Access Plans (POS, etc.)</div>
+          <div class="mco-body">Point-of-Service (POS) plans and other hybrid models that combine features of HMOs and PPOs. Members can choose at the point of service whether to use in-network (lower cost) or out-of-network (higher cost) providers. Offers more flexibility than a pure HMO but with more cost control than a pure PPO.</div>
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Consumer-Directed &amp; Value-Based Variations:</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-bottom:14px">
+        <div class="vs-item"><div class="vs-head" style="color:var(--coral)">HRA</div><div class="vs-body">Health Reimbursement Arrangement — employer-funded account used to reimburse employees for qualified medical expenses not covered by insurance</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--blue)">HSA</div><div class="vs-body">Health Savings Account — tax-advantaged savings account funded by employee and/or employer; paired with a High Deductible Health Plan (HDHP); funds roll over year to year</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--amber)">HDHP</div><div class="vs-body">High Deductible Health Plan — plan with deductible above IRS threshold ($1,600+ individual in 2024); lower premiums; requires HSA or HRA for tax-advantaged cost management</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--violet)">PCMH</div><div class="vs-body">Patient-Centered Medical Home — a practice-based model (single practice or small group) coordinating comprehensive primary care with incentives for improved outcomes</div></div>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Modern Value-Based Models:</div>
+      <div class="two-col">
+        <div class="vs-item" style="border-color:var(--violet)">
+          <div class="vs-head" style="color:var(--violet)">PCMH — Patient-Centered Medical Home</div>
+          <div class="vs-body"><strong>Practice-specific model.</strong> A primary care practice that provides comprehensive, coordinated, patient-centered care for a defined patient panel. The "medical home" is responsible for coordinating all aspects of the patient's care across specialists, hospitals, and community services. Payers provide enhanced payments or bonuses for meeting quality and efficiency benchmarks.</div>
+        </div>
+        <div class="vs-item" style="border-color:var(--teal)">
+          <div class="vs-head" style="color:var(--teal)">ACO — Accountable Care Organization</div>
+          <div class="vs-body"><strong>Multi-practice coordination model.</strong> Requires coordination and affiliation among multiple practices — primary care, specialists, hospitals, and potentially post-acute care. ACOs accept shared financial risk for a defined patient population's total cost of care. When the ACO keeps costs below benchmarks while meeting quality standards, it shares in the savings. Created by the ACA for Medicare patients.</div>
+        </div>
+      </div>
+      <div class="tip teal"><strong>Key distinction:</strong> PCMH = a single practice improving its coordination of care for its own patients. ACO = a network of practices and facilities jointly accountable for a population's total care. Both offer incentives to providers to improve care quality and efficiency — a shift from fee-for-service (paying for volume) toward value-based care (paying for outcomes).</div>
+    </div>
+  </div>
+
+  <!-- ════════ FLASHCARDS ════════ -->
+  <div class="section" id="sec-flashcards">
+    <button class="fc-shuffle" onclick="shuffleCards()">⇄ Shuffle cards</button>
+    <div class="fc-nav">
+      <button class="fc-btn" onclick="prevCard()">&#8592;</button>
+      <div class="fc-counter" id="fc-counter">1 / 20</div>
+      <button class="fc-btn" onclick="nextCard()">&#8594;</button>
+    </div>
+    <div class="flip-wrap" onclick="flipCard()">
+      <div class="flip-inner" id="fc-inner">
+        <div class="flip-front"><div class="flip-term" id="fc-term">Licensure</div><div class="flip-hint">click to reveal</div></div>
+        <div class="flip-back"><div class="flip-def" id="fc-def">A MANDATORY credentialing process established by law (usually state level) that grants the right to practice certain skills; required for physicians, nurses, and many other practitioners</div><div class="flip-ex" id="fc-ex">Licenses can be revoked (permanently) or suspended (temporarily); 10 grounds including fraud, substance abuse, sexual misconduct, patient abuse</div></div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--gray-400);text-align:center;margin-top:10px">Click to flip · Arrows to navigate</div>
+  </div>
+
+  <!-- ════════ QUIZ ════════ -->
+  <div class="section" id="sec-quiz">
+    <div class="card" id="quiz-card">
+      <div class="quiz-progress" id="quiz-dots"></div>
+      <div class="quiz-q-text" id="quiz-q"></div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div id="quiz-fb" style="display:none"></div>
+      <button class="quiz-next" id="quiz-next" onclick="nextQ()" style="display:none">Next question →</button>
+    </div>
+  </div>
+
+</div>
+<script>
+const SECS=['overview','credentials','accreditation','practice-acts','business','mco','flashcards','quiz'];
+const visited=new Set(['overview']);
+function showSec(id,btn){
+  SECS.forEach(s=>document.getElementById('sec-'+s).classList.remove('active'));
+  document.querySelectorAll('.nav-row .tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active'); btn.classList.add('active');
+  visited.add(id);
+  const pct=Math.round((visited.size/SECS.length)*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-label').textContent=pct+'%';
+  if(id==='flashcards') renderCard();
+  if(id==='quiz'&&!quizStarted) startQuiz();
+}
+
+let allCards=[
+  {term:'Licensure',def:'A MANDATORY credentialing process established by law (usually state level) that grants the right to practice certain skills; required for physicians, nurses, and many other practitioners',ex:'Licenses can be revoked (permanently) or suspended (temporarily); 10 grounds including fraud, substance abuse, sexual misconduct, patient abuse, poor documentation'},
+  {term:'Certification',def:'A VOLUNTARY credentialing process whereby applicants who meet specific requirements (accredited program + national exam) may receive a certificate',ex:'Example: CMA/AAMA — requires CAAHEP/ABHES-accredited program graduation + national CMA exam + recertification every 5 years through CE or re-examination'},
+  {term:'Registration',def:'Historically: name listed on register after fee + educational criteria. Today: functionally equivalent to certification — accredited program + national exam',ex:'Example: RHIT (Registered Health Information Technician) through AHIMA — accredited HIT program + RHIT exam'},
+  {term:'Scope of practice',def:'The duties and procedures that a person MAY and MAY NOT perform under the auspices of a specific healthcare practitioner\'s license',ex:'Defined by: state laws, regulations, educational requirements, and licensing bodies; varies significantly by state for the same credential; violations = unlicensed practice'},
+  {term:'Reciprocity',def:'The process by which a professional license obtained in one state may be accepted as valid in other states by prior agreement — without re-examination',ex:'Requires existing agreement between states; different from endorsement (individual credential review)'},
+  {term:'Endorsement',def:'A process by which a license may be awarded in a new state based on individual credentials judged to meet that state\'s licensing requirements',ex:'Case-by-case credential review; new state evaluates medical school, residency, exam scores, and disciplinary history before granting license'},
+  {term:'Accreditation',def:'Official authorization or approval for an organization conforming to specific standards — usually voluntary but practically essential for Medicare/Medicaid participation',ex:'Two categories: (1) healthcare organizations (hospitals, labs, nursing homes) accredited by TJC; (2) educational programs accredited by national associations'},
+  {term:'The Joint Commission (TJC)',def:'The major accreditation agency for healthcare organizations including hospitals, long-term care facilities, clinical laboratories, ambulatory care, and home care',ex:'Formerly JCAHO; accreditation is voluntary but required for Medicare/Medicaid reimbursement; considered the gold standard for hospital quality'},
+  {term:'Practice acts — 5 primary mandates',def:'1. Define practice of each profession · 2. Explain licensure requirements · 3. Establish licensing boards · 4. Establish grounds for suspension/revocation · 5. Give conditions for license renewal',ex:'Established by statute in all 50 states; boards exist to protect public (consumers), not practitioners; primary purpose = consumer safety'},
+  {term:'Managed care organization (MCO)',def:'A system linking the financing, administration, and delivery of healthcare services to provide care to subscribers for a specific fee through cost and quality management',ex:'Three payment mechanisms: contracted fee schedules · percentage of fees · capitation (fixed per-member-per-month regardless of utilization)'},
+  {term:'Capitation',def:'A fixed payment per enrolled patient per month regardless of how much or how little care that patient actually uses',ex:'Transfers financial risk to provider; incentivizes preventive care; contrast with fee-for-service (pays per service rendered)'},
+  {term:'Utilization review',def:'MCO process evaluating appropriateness and necessity of healthcare services before (prospective), during (concurrent), or after (retrospective) care is provided',ex:'Mechanism for cost control; prior authorization = prospective review; can deny coverage for services deemed unnecessary; managed by payer'},
+  {term:'HMO — Health Maintenance Organization',def:'Most restrictive MCO; members must use network providers; PCP acts as gatekeeper; referrals required for specialists; out-of-network usually not covered',ex:'Lowest premiums/copays; most limited choice; emphasizes preventive care; staff-model vs. IPA-model HMOs'},
+  {term:'PPO — Preferred Provider Organization',def:'Most flexible and common MCO; members can see any provider (in or out of network) with lower costs for in-network; no PCP gatekeeper required',ex:'Higher premiums than HMO; most popular employer plan type; members can self-refer to specialists; out-of-network covered at reduced benefit'},
+  {term:'EPO — Exclusive Provider Organization',def:'Members MUST use the exclusive network (like HMO) but NO PCP gatekeeper is required (like PPO); out-of-network care NOT covered except emergencies',ex:'Combines HMO cost control with PPO-style specialist access within the network; less common than HMO or PPO'},
+  {term:'IPA — Independent Practice Association',def:'A variation of the HMO where independent physicians in private practice form an association to contract collectively with HMOs',ex:'Physicians keep separate offices and practices; contracts collectively for HMO rates; more physician autonomy than staff-model HMO'},
+  {term:'PCMH — Patient-Centered Medical Home',def:'A PRACTICE-SPECIFIC model providing comprehensive, coordinated, patient-centered primary care with payer incentives for quality and efficiency',ex:'Single practice responsible for coordinating all patient care across specialists, hospitals, and community services; contrast with ACO (multi-practice network)'},
+  {term:'ACO — Accountable Care Organization',def:'A MULTI-PRACTICE model requiring coordination among multiple practices, specialists, and hospitals; jointly accountable for a patient population\'s total cost and quality of care',ex:'Created by ACA for Medicare; shares savings (and risk) when costs stay below benchmarks; contrast with PCMH (single practice)'},
+  {term:'Third-party payer system',def:'Healthcare financing structure where someone other than the direct consumer (patient) pays most costs — insurance companies, Medicare, Medicaid, and employers',ex:'Unique to healthcare as an industry; reduces price sensitivity; major driver of cost inflation; ACA and value-based models try to realign incentives'},
+  {term:'Deductible vs. coinsurance vs. copayment',def:'Deductible: what patient pays first before insurance kicks in. Coinsurance: % patient pays after deductible (e.g., 20%). Copayment: fixed dollar amount per visit (e.g., $30)',ex:'All three are patient cost-sharing mechanisms used by MCOs to reduce over-utilization; higher deductibles = lower premiums (HDHP model)'},
+];
+let fcIdx=0,fcFlipped=false;
+function renderCard(){
+  const c=allCards[fcIdx];
+  document.getElementById('fc-term').textContent=c.term;
+  document.getElementById('fc-def').textContent=c.def;
+  document.getElementById('fc-ex').textContent=c.ex;
+  document.getElementById('fc-counter').textContent=(fcIdx+1)+' / '+allCards.length;
+  document.getElementById('fc-inner').classList.remove('flipped'); fcFlipped=false;
+}
+function flipCard(){ fcFlipped=!fcFlipped; document.getElementById('fc-inner').classList.toggle('flipped',fcFlipped); }
+function nextCard(){ fcIdx=(fcIdx+1)%allCards.length; renderCard(); }
+function prevCard(){ fcIdx=(fcIdx-1+allCards.length)%allCards.length; renderCard(); }
+function shuffleCards(){
+  for(let i=allCards.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [allCards[i],allCards[j]]=[allCards[j],allCards[i]]; }
+  fcIdx=0; renderCard();
+}
+
+const QUIZ=[
+  {q:'Which of the following BEST describes the primary difference between licensure and certification?',ans:'Licensure is mandatory and established by law; certification is voluntary and granted by a professional organization',opts:['Licensure is granted by professional organizations; certification is granted by state government','Licensure requires only an exam; certification requires both an exam and an accredited program','Licensure is mandatory and established by law; certification is voluntary and granted by a professional organization','Licensure and certification are essentially the same process with different names used in different professions']},
+  {q:'A nurse practitioner licensed in one state has their license automatically accepted by another state under a previously negotiated interstate agreement. This is an example of:',ans:'Reciprocity — a license is accepted in another state by prior agreement without re-examination',opts:['Endorsement — the new state reviews individual credentials case-by-case before granting a license','Reciprocity — a license is accepted in another state by prior agreement without re-examination','Certification — the practitioner receives voluntary credential recognition from a professional organization','Accreditation — the practitioner\'s educational program is recognized as meeting national standards']},
+  {q:'A medical assistant performs a procedure outside of what her state legally authorizes her to do. This is BEST described as a violation of:',ans:'Scope of practice — practitioners may only perform duties specifically authorized under their license by state law and regulations',opts:['Accreditation standards — her educational program did not adequately prepare her for this procedure','Certification requirements — she has not passed the national exam covering this procedure','Scope of practice — practitioners may only perform duties specifically authorized under their license by state law and regulations','Reciprocity guidelines — she has not obtained approval from her state licensing board for this task']},
+  {q:'The Joint Commission (TJC) primarily serves as:',ans:'A major accreditation agency for healthcare organizations including hospitals, long-term care facilities, clinical laboratories, and ambulatory care',opts:['The federal agency responsible for writing and enforcing workplace safety standards in healthcare','A state licensing board that grants practice rights to physicians and nurses','A major accreditation agency for healthcare organizations including hospitals, long-term care facilities, clinical laboratories, and ambulatory care','The federal department responsible for administering Medicare and Medicaid reimbursement to hospitals']},
+  {q:'Practice acts in all 50 states exist primarily to:',ans:'Protect the health, safety, and welfare of healthcare consumers — not to protect practitioners',opts:['Protect licensed practitioners from lawsuits filed by dissatisfied patients','Promote the financial interests of healthcare professional associations and licensing boards','Protect the health, safety, and welfare of healthcare consumers — not to protect practitioners','Standardize healthcare education requirements across all states to promote uniformity']},
+  {q:'Under a capitation payment model, a primary care physician receives:',ans:'A fixed payment per enrolled patient per month regardless of how much or how little care the patient actually uses',opts:['Payment for each individual service rendered to each patient, billed at a negotiated fee schedule rate','A percentage of the billed charge for each service, discounted from the physician\'s full standard fee','A fixed payment per enrolled patient per month regardless of how much or how little care the patient actually uses','Reimbursement based on the actual cost of care provided to the patient plus a standard overhead allowance']},
+  {q:'A patient with a PPO plan wants to see a dermatologist without getting a referral from a primary care physician. Under a PPO, this patient:',ans:'Can self-refer to any specialist, though seeing an in-network dermatologist will cost less than an out-of-network one',opts:['Must obtain a referral from their PCP gatekeeper before the PPO will cover the specialist visit','Cannot see out-of-network providers under any circumstances regardless of willingness to pay the difference','Can self-refer to any specialist, though seeing an in-network dermatologist will cost less than an out-of-network one','Must obtain pre-authorization from the MCO before any specialist visit regardless of network status']},
+  {q:'Healthcare is described as "one of the few major industries where most costs are paid by third-party payers" because:',ans:'Someone other than the patient — insurance companies, Medicare, Medicaid, or employers — pays most healthcare bills, reducing patient price sensitivity',opts:['Healthcare prices are regulated by the federal government, which acts as the primary payer for all services','Patients pay their full healthcare costs directly but are reimbursed by insurance companies after the fact','Someone other than the patient — insurance companies, Medicare, Medicaid, or employers — pays most healthcare bills, reducing patient price sensitivity','Healthcare organizations are required by law to accept whatever payment amount the patient can afford to pay']},
+  {q:'An Accountable Care Organization (ACO) differs from a Patient-Centered Medical Home (PCMH) in that an ACO:',ans:'Requires coordination and affiliation among multiple practices, specialists, and hospitals jointly accountable for a population\'s total care',opts:['Is practice-specific and focuses on improving care coordination within a single primary care practice','Was created by state governments to standardize care for Medicaid beneficiaries in rural areas','Requires coordination and affiliation among multiple practices, specialists, and hospitals jointly accountable for a population\'s total care','Replaces the traditional fee-for-service model entirely with capitation payments for all enrolled members']},
+  {q:'A state licensing board finds that a nurse has been forging patient signatures on consent forms. Which ground for license revocation does this MOST directly represent?',ans:'Fraud — intentional deception in the practice of the profession',opts:['Poor documentation — failing to maintain accurate and complete medical records as required by law','Boundary violations — exceeding the professional boundaries appropriate for a nurse-patient relationship','Fraud — intentional deception in the practice of the profession','Professional discipline — failure to follow employer policies and procedures related to patient care']},
+];
+let qIdx=0,score=0,results=[],quizStarted=false;
+function startQuiz(){ quizStarted=true; qIdx=0; score=0; results=[]; renderQ(); }
+function renderQ(){
+  const q=QUIZ[qIdx];
+  document.getElementById('quiz-dots').innerHTML=QUIZ.map((_,i)=>`<div class="q-dot ${i<results.length?(results[i]?'pass':'fail'):''}" title="Q${i+1}"></div>`).join('');
+  document.getElementById('quiz-q').textContent=(qIdx+1)+'. '+q.q;
+  document.getElementById('quiz-opts').innerHTML=q.opts.map(o=>`<button class="q-opt" onclick="checkAns(this,'${o.replace(/'/g,"\\'")}','${q.ans.replace(/'/g,"\\'")}')">${o}</button>`).join('');
+  const fb=document.getElementById('quiz-fb'); fb.style.display='none'; fb.className='q-fb';
+  document.getElementById('quiz-next').style.display='none';
+}
+function checkAns(btn,chosen,correct){
+  document.querySelectorAll('.q-opt').forEach(b=>{ b.disabled=true; if(b.textContent===correct) b.classList.add('correct'); });
+  const ok=chosen===correct;
+  if(ok){ score++; btn.classList.add('correct'); } else btn.classList.add('wrong');
+  results.push(ok);
+  document.getElementById('quiz-dots').innerHTML=QUIZ.map((_,i)=>`<div class="q-dot ${i<results.length?(results[i]?'pass':'fail'):''}" title="Q${i+1}"></div>`).join('');
+  const fb=document.getElementById('quiz-fb');
+  fb.style.display='block'; fb.className='q-fb '+(ok?'correct':'wrong');
+  fb.textContent=ok?'✓ Correct!':`✗ Correct answer: ${correct}`;
+  const nxt=document.getElementById('quiz-next');
+  nxt.style.display='inline-block';
+  nxt.textContent=qIdx===QUIZ.length-1?'See results':'Next question →';
+}
+function nextQ(){ qIdx++; if(qIdx>=QUIZ.length){ showScore(); return; } renderQ(); }
+function showScore(){
+  const pct=Math.round((score/QUIZ.length)*100);
+  const cls=pct>=80?'great':pct>=60?'ok':'retry';
+  const msg=pct>=90?'Excellent! Chapter 3 mastered.':pct>=70?'Good work! Review the managed care and credentials sections.':'Keep studying — revisit Credentials, Practice Acts, and Managed Care types.';
+  document.getElementById('quiz-card').innerHTML=`<div class="score-wrap"><div class="score-big ${cls}">${score}/${QUIZ.length}</div><div style="font-size:13px;color:var(--gray-400);margin-top:4px">${pct}%</div><div class="score-msg">${msg}</div><button class="retry-btn" onclick="retakeQuiz()">Retake quiz</button></div>`;
+}
+function retakeQuiz(){
+  document.getElementById('quiz-card').innerHTML=`<div class="quiz-progress" id="quiz-dots"></div><div class="quiz-q-text" id="quiz-q"></div><div class="quiz-opts" id="quiz-opts"></div><div id="quiz-fb" style="display:none"></div><button class="quiz-next" id="quiz-next" onclick="nextQ()" style="display:none">Next question →</button>`;
+  qIdx=0; score=0; results=[]; renderQ();
+}
+</script>
+</body>
+</html>
